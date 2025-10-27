@@ -15,9 +15,7 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/bids", bidRoutes);
 
 mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("MongoDB connected"))
-    .catch(err => console.log(err));
+    .then(()=>app.listen(process.env.PORT,()=> console.log(`Server running on port: ${process.env.PORT}`)))
+    .catch((error)=> console.log(error.message));
 
 app.get("/", (req, res) => res.send("API Running"));
-
-app.listen(5000, () => console.log("Server running on port 5000"));
