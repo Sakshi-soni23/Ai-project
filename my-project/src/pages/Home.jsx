@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import API from "../api";
 
 export default function Home() {
@@ -13,7 +12,7 @@ export default function Home() {
         title,
         description,
         budget,
-        client: "64f8a1c2d1e3b5b7e1f12345", // Replace with real MongoDB ObjectId of a client user
+        client: "64f8a1c2d1e3b5b7e1f12345", // must exist in users collection
       });
       alert("Project Posted Successfully");
       setTitle("");
@@ -31,7 +30,6 @@ export default function Home() {
         <h1 className="text-3xl font-bold text-white mb-6 text-center">
           Post a Project
         </h1>
-
         <input
           type="text"
           placeholder="Project Title"
@@ -39,14 +37,12 @@ export default function Home() {
           onChange={(e) => setTitle(e.target.value)}
           className="bg-gray-700 text-white border border-gray-600 rounded-lg p-3 mb-4 w-full focus:ring-2 focus:ring-blue-500 focus:outline-none"
         />
-
         <textarea
           placeholder="Project Description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           className="bg-gray-700 text-white border border-gray-600 rounded-lg p-3 mb-4 w-full h-32 focus:ring-2 focus:ring-blue-500 focus:outline-none"
         />
-
         <input
           type="number"
           placeholder="Budget"
@@ -54,20 +50,12 @@ export default function Home() {
           onChange={(e) => setBudget(e.target.value)}
           className="bg-gray-700 text-white border border-gray-600 rounded-lg p-3 mb-4 w-full focus:ring-2 focus:ring-blue-500 focus:outline-none"
         />
-
         <button
           onClick={postProject}
           className="bg-blue-500 text-white w-full py-3 rounded-lg hover:bg-blue-600 transition duration-300 font-semibold"
         >
           Post Project
         </button>
-
-        <Link
-          to="/dashboard"
-          className="text-blue-400 hover:underline mt-4 block text-center"
-        >
-          Go to Dashboard
-        </Link>
       </div>
     </div>
   );
